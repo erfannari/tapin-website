@@ -1,0 +1,106 @@
+:root {
+  --tapin-primary: #ff5416;
+  --tapin-primary-dark: #d63f08;
+  --tapin-primary-light: #ff8a54;
+  --tapin-ink: #07090d;
+  --tapin-ink-soft: #10141c;
+  --tapin-ink-elevated: #171d28;
+  --tapin-background: #efece5;
+  --tapin-surface: #f7f5f0;
+  --tapin-surface-elevated: #fffcf8;
+  --tapin-text: #0c1016;
+  --tapin-muted: #5b6573;
+  --tapin-text-on-dark: #f4f1ea;
+  --tapin-muted-dark: #8b96a8;
+  --tapin-border: #ddd6cb;
+  --tapin-border-dark: #262d3b;
+  --tapin-success: #1c8a58;
+  --tapin-warning: #c47b16;
+  --tapin-error: #c23a3a;
+  --tapin-route: #3ee6b0;
+
+  --color-ink: var(--tapin-ink);
+  --color-ink-soft: var(--tapin-ink-soft);
+  --color-ink-elevated: var(--tapin-ink-elevated);
+  --color-primary: var(--tapin-primary);
+  --color-primary-hover: var(--tapin-primary-dark);
+  --color-primary-soft: #ffe8de;
+  --color-secondary: var(--tapin-route);
+  --color-background: var(--tapin-background);
+  --color-surface: var(--tapin-surface);
+  --color-surface-elevated: var(--tapin-surface-elevated);
+  --color-text-primary: var(--tapin-text);
+  --color-text-secondary: var(--tapin-muted);
+  --color-text-on-dark: var(--tapin-text-on-dark);
+  --color-text-on-dark-muted: var(--tapin-muted-dark);
+  --color-border: var(--tapin-border);
+  --color-border-dark: var(--tapin-border-dark);
+  --color-success: var(--tapin-success);
+  --color-warning: var(--tapin-warning);
+  --color-error: var(--tapin-error);
+  --color-route: var(--tapin-route);
+
+  --font-fa: 'IRANSansX', 'IRANSansXFaNum', system-ui, sans-serif;
+  --font-en: 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-fa);
+
+  --tapin-space-1: 4px;
+  --tapin-space-2: 8px;
+  --tapin-space-3: 12px;
+  --tapin-space-4: 16px;
+  --tapin-space-5: 24px;
+  --tapin-space-6: 32px;
+  --tapin-space-7: 48px;
+  --tapin-space-8: 64px;
+  --tapin-space-9: 80px;
+  --tapin-space-10: 96px;
+  --tapin-space-11: 128px;
+  --tapin-space-xl: 160px;
+
+  --space-1: var(--tapin-space-1);
+  --space-2: var(--tapin-space-2);
+  --space-3: var(--tapin-space-3);
+  --space-4: var(--tapin-space-4);
+  --space-5: var(--tapin-space-5);
+  --space-6: var(--tapin-space-6);
+  --space-7: var(--tapin-space-7);
+  --space-8: var(--tapin-space-8);
+  --space-9: var(--tapin-space-9);
+  --space-10: var(--tapin-space-10);
+  --space-11: var(--tapin-space-11);
+
+  --tapin-radius-sm: 4px;
+  --tapin-radius-md: 8px;
+  --tapin-radius-lg: 16px;
+  --radius-sm: var(--tapin-radius-sm);
+  --radius-md: var(--tapin-radius-md);
+  --radius-lg: var(--tapin-radius-lg);
+
+  --tapin-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tapin-fast: 180ms;
+  --tapin-medium: 400ms;
+  --tapin-slow: 700ms;
+  --ease: var(--tapin-ease);
+
+  --shadow-sm: 0 1px 2px rgba(7, 9, 13, 0.06);
+  --shadow-md: 0 18px 40px rgba(7, 9, 13, 0.1);
+  --shadow-lg: 0 32px 80px rgba(7, 9, 13, 0.18);
+  --container: 1220px;
+  --header-h: 68px;
+  --z-header: 40;
+  --z-menu: 60;
+  --z-intro: 80;
+}
+
+html[lang='en'] {
+  --font-sans: var(--font-en);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease: linear;
+    --tapin-fast: 1ms;
+    --tapin-medium: 1ms;
+    --tapin-slow: 1ms;
+  }
+}

@@ -1,0 +1,112 @@
+.t-kinetic {
+  font-size: clamp(1.55rem, 4.4vw, 3.35rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.t-display {
+  font-size: clamp(1.45rem, 3.4vw, 2.85rem);
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.t-giant {
+  font-size: clamp(3.2rem, 10vw, 8.4rem);
+  line-height: 0.88;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.t-h1 {
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+  line-height: 1.3;
+  font-weight: 800;
+  margin: 0;
+}
+
+.t-h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  line-height: 1.4;
+  font-weight: 800;
+  margin: 0;
+}
+
+.t-h3 {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-weight: 700;
+  margin: 0;
+}
+
+.t-h4 {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 700;
+  margin: 0;
+}
+
+.t-body-large {
+  font-size: 1.125rem;
+  line-height: 2;
+}
+
+.t-body {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.t-body-small {
+  font-size: 0.925rem;
+  line-height: 1.85;
+}
+
+.t-caption {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.t-button {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.t-oneline {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .t-oneline {
+    white-space: normal;
+  }
+}
+
+html[lang='fa'] .t-kinetic,
+html[lang='fa'] .t-display,
+html[lang='fa'] .t-h1,
+html[lang='fa'] .t-h2,
+html[lang='fa'] .t-giant {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html[lang='fa'] .t-caption {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.muted {
+  color: var(--tapin-muted);
+}
+
+.muted-dark {
+  color: var(--tapin-muted-dark);
+}
