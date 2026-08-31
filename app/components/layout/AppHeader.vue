@@ -18,10 +18,11 @@
             <NuxtLink :to="localePath(item.to)" class="link">{{ item.label }}</NuxtLink>
             <div v-if="item.children && open === item.label" class="mega">
               <NuxtLink
-                v-for="child in item.children"
+                v-for="(child, ci) in item.children"
                 :key="child.label"
                 :to="localePath(child.to)"
                 class="mega-link"
+                :style="{ animationDelay: `${ci * 70}ms` }"
               >
                 <strong>{{ child.label }}</strong>
                 <span v-if="child.hint">{{ child.hint }}</span>
@@ -58,7 +59,7 @@ const items = computed(() => [
     label: t('nav.solutions'),
     to: '/solutions',
     children: [
-      { label: t('nav.shippers'), to: '/solutions', hint: t('hero.lead') },
+      { label: t('nav.shippers'), to: '/solutions' },
       { label: t('nav.developers'), to: '/developers' },
       { label: t('nav.carriers'), to: '/solutions' }
     ]
@@ -160,6 +161,19 @@ onUnmounted(() => {
   border: 1px solid var(--tapin-border-dark);
   border-radius: var(--tapin-radius-md);
   box-shadow: var(--shadow-lg);
+  transform-origin: top center;
+  animation: mega-in 240ms var(--tapin-ease) both;
+}
+
+@keyframes mega-in {
+  0% {
+    opacity: 0;
+    transform: scaleY(0) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
 }
 
 .mega-link {
@@ -168,6 +182,9 @@ onUnmounted(() => {
   padding: 10px 12px;
   border-radius: var(--tapin-radius-sm);
   color: var(--tapin-text-on-dark);
+  transform-origin: top center;
+  opacity: 0;
+  animation: mega-item-in 280ms var(--tapin-ease) both;
 }
 
 .mega-link span {
@@ -178,11 +195,20 @@ onUnmounted(() => {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
+}  .mega-link:hover {
+    background: var(--tapin-ink-elevated);
+  }
 
-.mega-link:hover {
-  background: var(--tapin-ink-elevated);
-}
+  @keyframes mega-item-in {
+    0% {
+      opacity: 0;
+      transform: scaleY(0) translateY(-4px);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleY(1) translateY(0);
+    }
+  }
 
 .actions {
   display: flex;
