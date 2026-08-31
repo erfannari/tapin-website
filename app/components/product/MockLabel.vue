@@ -6,9 +6,9 @@
           <p class="kicker">{{ text({ fa: 'خلاصه فاکتور', en: 'Invoice summary' }) }}</p>
           <div class="sum">
             <span>INV-1403-92831</span>
-            <strong>۱۴۷٬۹۱۳ {{ text({ fa: 'ریال', en: 'IRR' }) }}</strong>
+            <strong>{{ digits('147,913') }} {{ text({ fa: 'ریال', en: 'IRR' }) }}</strong>
           </div>
-          <p class="sub">TP-92831 · {{ t('mock.post') }} · ۱٬۲۰۰ g</p>
+          <p class="sub">TP-92831 · {{ t('mock.post') }} · {{ digits('1,200') }} g</p>
         </div>
         <svg class="edge" viewBox="0 0 440 40" preserveAspectRatio="none" aria-hidden="true">
           <path class="paper" d="M0 0 H440 V4
@@ -54,7 +54,7 @@
           </div>
           <div class="ids">
             <span>INV-1403-92831</span>
-            <span>۱۴۰۳/۰۶/۰۹ · ۱۲:۱۸</span>
+            <span>{{ digits('1403/06/09') }} · {{ digits('12:18') }}</span>
           </div>
         </header>
 
@@ -69,15 +69,15 @@
             <dt>{{ text({ fa: 'خریدار', en: 'Buyer' }) }}</dt>
             <dd>{{ text({ fa: 'فروشگاه نور', en: 'Noor Store' }) }}</dd>
             <dd>{{ text({ fa: 'علی رضایی · اصفهان، چهارباغ ۱۸', en: 'Ali Rezaei · Chaharbagh 18, Isfahan' }) }}</dd>
-            <dd>۰۹۱۳ ۱۲۳ ۴۵۶۷</dd>
+            <dd>{{ digits('0913 123 4567') }}</dd>
           </div>
         </dl>
 
         <ul class="facts">
           <li>{{ text({ fa: 'مبدأ', en: 'From' }) }} تهران</li>
           <li>{{ text({ fa: 'مقصد', en: 'To' }) }} اصفهان</li>
-          <li>{{ text({ fa: 'وزن', en: 'Weight' }) }} ۱٬۲۰۰ g</li>
-          <li>{{ text({ fa: 'ابعاد', en: 'Size' }) }} ۳۰×۲۰×۱۵</li>
+          <li>{{ text({ fa: 'وزن', en: 'Weight' }) }} {{ digits('1,200') }} g</li>
+          <li>{{ text({ fa: 'ابعاد', en: 'Size' }) }} {{ digits('30') }}×{{ digits('20') }}×{{ digits('15') }}</li>
           <li>{{ text({ fa: 'پرداخت', en: 'Pay' }) }} {{ text({ fa: 'آنلاین', en: 'Online' }) }}</li>
         </ul>
 
@@ -91,25 +91,25 @@
           <tbody>
             <tr>
               <td>{{ t('mock.post') }} · {{ t('mock.route') }}</td>
-              <td>۱۳۵٬۷۰۰</td>
+              <td>{{ digits('135,700') }}</td>
             </tr>
             <tr>
               <td>{{ text({ fa: 'بیمه مرسوله', en: 'Insurance' }) }}</td>
-              <td>۰</td>
+              <td>{{ digits('0') }}</td>
             </tr>
             <tr>
               <td>{{ text({ fa: 'بسته‌بندی / کارتن', en: 'Packaging' }) }}</td>
-              <td>۰</td>
+              <td>{{ digits('0') }}</td>
             </tr>
             <tr>
               <td>{{ text({ fa: 'مالیات بر ارزش افزوده', en: 'VAT' }) }}</td>
-              <td>۱۲٬۲۱۳</td>
+              <td>{{ digits('12,213') }}</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
               <th>{{ text({ fa: 'قابل پرداخت', en: 'Total due' }) }}</th>
-              <th>۱۴۷٬۹۱۳</th>
+              <th>{{ digits('147,913') }}</th>
             </tr>
           </tfoot>
         </table>
@@ -120,7 +120,7 @@
 </template>
 
 <script setup lang="ts">
-const { t, text } = useCopy()
+const { t, text, digits } = useCopy()
 </script>
 
 <style scoped>

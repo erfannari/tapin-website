@@ -16,7 +16,7 @@
           <span>{{ text(post.category) }}</span>
           <h2 class="t-h3">{{ text(post.title) }}</h2>
           <p>{{ text(post.excerpt) }}</p>
-          <small>{{ post.date }} · {{ text(post.readingTime) }}</small>
+          <small>{{ digits(post.date) }} · {{ text(post.readingTime) }}</small>
         </NuxtLink>
       </div>
     </CommonAppSection>
@@ -26,7 +26,7 @@
 <script setup lang="ts">
 import { blogPosts } from '~/data/blog'
 
-const { t, text } = useCopy()
+const { t, text, digits } = useCopy()
 const localePath = useLocalePath()
 
 useSiteSeo({

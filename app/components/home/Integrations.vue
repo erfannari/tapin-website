@@ -21,8 +21,7 @@
             @focus="hold(item.id)"
             @click="hold(item.id)"
           >
-            <strong>{{ item.name }}</strong>
-            <span>{{ text(item.category) }}</span>
+            <strong>{{ text(item.name) }}</strong>
           </button>
         </li>
       </ul>
@@ -79,13 +78,14 @@ watch(reduced, (off) => {
   display: grid;
   gap: var(--space-5);
   align-content: start;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
 }
 
 h2 {
   margin: 0;
-  max-width: 16ch;
-  font-size: clamp(1.7rem, 3.6vw, 2.65rem);
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.4vw, 3.05rem);
   font-weight: 900;
   line-height: 1.3;
 }
@@ -132,11 +132,11 @@ h2 {
 .chip {
   width: 100%;
   height: 100%;
-  min-height: 108px;
+  min-height: 96px;
   display: grid;
-  align-content: space-between;
+  place-items: center;
   gap: 8px;
-  text-align: start;
+  text-align: center;
   background: var(--tapin-ink-elevated);
   color: var(--tapin-text-on-dark);
   border: 1px solid var(--tapin-border-dark);
@@ -147,15 +147,9 @@ h2 {
 }
 
 .chip strong {
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
-}
-
-.chip span {
-  color: var(--tapin-muted-dark);
-  font-size: 0.78rem;
-  font-weight: 700;
 }
 
 .chip.on {
@@ -165,10 +159,6 @@ h2 {
 
 .chip.on strong {
   color: var(--tapin-primary);
-}
-
-.chip.on span {
-  color: var(--tapin-primary-light);
 }
 
 @media (min-width: 1100px) {

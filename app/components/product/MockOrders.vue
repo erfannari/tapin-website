@@ -6,15 +6,15 @@
     <div class="kpis">
       <article>
         <small>{{ t('mock.orders') }}</small>
-        <strong>۱٬۲۸۴</strong>
+        <strong>{{ digits('1,284') }}</strong>
       </article>
       <article>
         <small>{{ t('mock.shipments') }}</small>
-        <strong>۹۲۸</strong>
+        <strong>{{ digits('928') }}</strong>
       </article>
       <article class="hot">
         <small>{{ t('mock.inTransit') }}</small>
-        <strong>۱۴۶</strong>
+        <strong>{{ digits('146') }}</strong>
       </article>
     </div>
     <table>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useCopy()
+const { t, digits } = useCopy()
 </script>
 
 <style scoped>

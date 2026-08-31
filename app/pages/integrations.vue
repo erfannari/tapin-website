@@ -19,7 +19,7 @@
       </div>
       <ul>
         <li v-for="item in list" :key="item.id">
-          <strong>{{ item.name }}</strong>
+          <strong>{{ text(item.name) }}</strong>
           <span>{{ text(item.category) }}</span>
           <p>{{ text(item.description) }}</p>
         </li>

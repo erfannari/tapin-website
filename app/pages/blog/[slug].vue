@@ -3,7 +3,7 @@
     <CommonPageHero :kicker="text(post.category)" :title="text(post.title)" :description="text(post.excerpt)" />
     <CommonAppSection>
       <CommonAppContainer narrow>
-        <p class="meta">{{ text(post.author) }} · {{ post.date }} · {{ text(post.readingTime) }}</p>
+        <p class="meta">{{ text(post.author) }} · {{ digits(post.date) }} · {{ text(post.readingTime) }}</p>
         <p v-for="paragraph in post.body" :key="paragraph.fa" class="t-body-large">{{ text(paragraph) }}</p>
         <CommonAppButton to="/blog" variant="outline">{{ t('pages.backBlog') }}</CommonAppButton>
       </CommonAppContainer>
@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { blogPosts } from '~/data/blog'
 
-const { t, text, locale } = useCopy()
+const { t, text, digits, locale } = useCopy()
 const route = useRoute()
 const post = blogPosts.find(p => p.slug === String(route.params.slug))
 

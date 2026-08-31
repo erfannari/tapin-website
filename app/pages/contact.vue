@@ -10,7 +10,7 @@
         <CommonConsultForm />
         <div class="info">
           <h2 class="t-h3">{{ t('form.direct') }}</h2>
-          <p><CommonAppIcon name="phone" :size="18" /> {{ contact.phone }}</p>
+          <p><CommonAppIcon name="phone" :size="18" /> {{ digits(contact.phone) }}</p>
           <p class="muted">{{ text(contact.phoneHours) }}</p>
           <p><CommonAppIcon name="mail" :size="18" /> {{ contact.email }}</p>
           <p><CommonAppIcon name="pin" :size="18" /> {{ text(contact.address) }}</p>
@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { contact } from '~/data/contact'
 
-const { t, text } = useCopy()
+const { t, text, digits } = useCopy()
 
 useSiteSeo({
   title: t('pages.contactTitle'),

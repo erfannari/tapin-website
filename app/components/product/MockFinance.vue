@@ -8,7 +8,7 @@
     <div class="hero">
       <div>
         <small>{{ text({ fa: 'جمع گردش ماه', en: 'Month volume' }) }}</small>
-        <strong>۲۴۸٬۵۰۰٬۰۰۰</strong>
+        <strong>{{ digits('248,500,000') }}</strong>
       </div>
       <em>{{ text({ fa: '+۱۲٪ نسبت به مرداد', en: '+12% vs last month' }) }}</em>
     </div>
@@ -45,44 +45,44 @@
     <ul class="kpis">
       <li>
         <small>{{ text({ fa: 'کیف پول', en: 'Wallet' }) }}</small>
-        <b>۸۲٬۴۰۰٬۰۰۰</b>
+        <b>{{ digits('82,400,000') }}</b>
       </li>
       <li>
         <small>{{ text({ fa: 'تسویه شده', en: 'Settled' }) }}</small>
-        <b>۱۶۴٬۱۰۰٬۰۰۰</b>
+        <b>{{ digits('164,100,000') }}</b>
       </li>
       <li>
         <small>{{ text({ fa: 'در انتظار', en: 'Pending' }) }}</small>
-        <b>۲٬۰۰۰٬۰۰۰</b>
+        <b>{{ digits('2,000,000') }}</b>
       </li>
     </ul>
 
     <ul class="rows">
-      <li><span>{{ t('mock.cost') }}</span><b>۴۸٬۲۵۰٬۰۰۰</b></li>
-      <li><span>{{ text({ fa: 'پس‌کرایه / COD', en: 'COD' }) }}</span><b>۱۲٬۸۰۰٬۰۰۰</b></li>
-      <li><span>{{ t('mock.count') }}</span><b>۳٬۴۸۲</b></li>
-      <li><span>{{ text({ fa: 'میانگین هر مرسوله', en: 'Avg / shipment' }) }}</span><b>۷۱٬۳۶۷</b></li>
+      <li><span>{{ t('mock.cost') }}</span><b>{{ digits('48,250,000') }}</b></li>
+      <li><span>{{ text({ fa: 'پس‌کرایه / COD', en: 'COD' }) }}</span><b>{{ digits('12,800,000') }}</b></li>
+      <li><span>{{ t('mock.count') }}</span><b>{{ digits('3,482') }}</b></li>
+      <li><span>{{ text({ fa: 'میانگین هر مرسوله', en: 'Avg / shipment' }) }}</span><b>{{ digits('71,367') }}</b></li>
     </ul>
 
     <ul class="tx">
       <li>
         <span>{{ text({ fa: 'تسویه پست', en: 'Post settlement' }) }}</span>
-        <b class="out">− ۱۸٬۴۰۰٬۰۰۰</b>
+        <b class="out">− {{ digits('18,400,000') }}</b>
       </li>
       <li>
         <span>{{ text({ fa: 'شارژ کیف پول', en: 'Wallet top-up' }) }}</span>
-        <b class="in">+ ۵۰٬۰۰۰٬۰۰۰</b>
+        <b class="in">+ {{ digits('50,000,000') }}</b>
       </li>
       <li>
         <span>{{ text({ fa: 'تسویه تیپاکس', en: 'Tipax settlement' }) }}</span>
-        <b class="out">− ۹٬۱۲۰٬۰۰۰</b>
+        <b class="out">− {{ digits('9,120,000') }}</b>
       </li>
     </ul>
   </div>
 </template>
 
 <script setup lang="ts">
-const { t, text } = useCopy()
+const { t, text, digits } = useCopy()
 </script>
 
 <style scoped>

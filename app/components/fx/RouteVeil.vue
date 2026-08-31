@@ -26,7 +26,10 @@ function play() {
   }, 620)
 }
 
-watch(() => route.fullPath, () => play())
+watch(() => route.path, (to, from) => {
+  if (!from || localeAgnosticPath(to) === localeAgnosticPath(from)) return
+  play()
+})
 
 onUnmounted(() => {
   if (hide) clearTimeout(hide)

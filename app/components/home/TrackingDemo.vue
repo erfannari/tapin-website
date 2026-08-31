@@ -7,7 +7,7 @@
       </div>
       <div class="map" aria-hidden="true">
         <div class="plot">
-          <svg viewBox="0 0 420 260" class="canvas">
+          <svg viewBox="0 0 440 270" class="canvas">
             <defs>
               <linearGradient id="tapinRouteGlow" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#3ee6b0" stop-opacity="0.2" />
@@ -24,26 +24,23 @@
               stroke="url(#tapinRouteGlow)"
               :stroke-dasharray="`${traveled} 1`"
             />
-            <g v-for="(stop, i) in stops" :key="i">
-              <circle
-                :cx="stop.x"
-                :cy="stop.y"
-                r="8"
-                class="node"
-                :class="{ done: i < step, on: i === step }"
-              />
-            </g>
-            <circle :cx="pkt.x" :cy="pkt.y" r="9" class="pkt" />
           </svg>
+          <span
+            class="pkt"
+            :style="{ left: `${(pkt.x / 440) * 100}%`, top: `${(pkt.y / 270) * 100}%` }"
+          >
+            <CommonAppIcon :name="pktIcon" :size="16" />
+          </span>
           <button
             v-for="(stop, i) in stops"
             :key="`${stop.t}-${i}`"
             type="button"
             class="pin"
             :class="{ on: i === step, done: i < step }"
-            :style="{ left: `${(stop.x / 420) * 100}%`, top: `${(stop.y / 260) * 100}%` }"
+            :style="{ left: `${(stop.x / 440) * 100}%`, top: `${(stop.y / 270) * 100}%` }"
             @click="hold(i)"
           >
+            <span class="mark"></span>
             <span class="title">{{ stop.t }}</span>
           </button>
         </div>
@@ -54,9 +51,28 @@
 </template>
 
 <script setup lang="ts">
-const outboundD =
-  'M228 236 C 120 244, 52 226, 36 198 C 90 198, 110 58, 168 58 S 250 198, 312 92 S 380 36, 392 52'
-const routeD = `${outboundD} C 405 110, 370 228, 228 236`
+import type { IconName } from '~/components/common/AppIcon.vue'
+
+const waypoints = [
+  { x: 40, y: 198 },
+  { x: 112, y: 152 },
+  { x: 184, y: 88 },
+  { x: 258, y: 64 },
+  { x: 332, y: 118 },  { x: 404, y: 76 }
+]
+
+const stopPoint = (i: number) => waypoints[i] ?? waypoints[0]!
+
+const outboundD = [
+  `M ${waypoints[0]!.x} ${waypoints[0]!.y}`,
+  'C 72 198, 88 168, 112 152',
+  'C 142 132, 158 96, 184 88',
+  'C 214 78, 232 60, 258 64',
+  'C 290 70, 308 112, 332 118',
+  'C 362 126, 382 84, 404 76'
+].join(' ')
+
+const routeD = `${outboundD} C 418 128, 390 232, 248 242 C 130 250, 52 236, 40 198`
 
 const { t, text } = useCopy()
 const reduced = useReducedMotion()
@@ -65,7 +81,7 @@ const outEl = ref<SVGPathElement | null>(null)
 const step = ref(0)
 const traveled = ref(0)
 const outboundEnd = ref(0.72)
-const pkt = ref({ x: 228, y: 236 })
+const pkt = ref({ x: waypoints[0]!.x, y: waypoints[0]!.y })
 const stops = ref<{ t: string; x: number; y: number }[]>([])
 let timer: ReturnType<typeof setInterval> | undefined
 let raf = 0
@@ -78,11 +94,14 @@ const titles = computed(() => [
   t('mock.t4'),
   t('mock.t5'),
 ])
+const stepIcons: IconName[] = ['store', 'panel', 'truck', 'truck', 'truck', 'motor']
+const pktIcon = ref<IconName>(stepIcons[0] ?? 'package')
 const last = computed(() => Math.max(titles.value.length - 1, 1))
 
 function pointAt(tNorm: number) {
   const path = routeEl.value
-  if (!path) return { x: 228, y: 236 }
+  const origin = waypoints[0]!
+  if (!path) return { x: origin.x, y: origin.y }
   const len = path.getTotalLength()
   const p = path.getPointAtLength(len * Math.min(1, Math.max(0, tNorm)))
   return { x: p.x, y: p.y }
@@ -105,13 +124,14 @@ function tForStep(i: number) {
 
 function layout() {
   measureOutbound()
-  stops.value = titles.value.map((title, i) => {
-    const p = pointAt(tForStep(i))
-    return { t: title, x: p.x, y: p.y }
-  })
+  stops.value = titles.value.map((title, i) => ({
+    t: title,
+    x: waypoints[i]?.x ?? waypoints[0]!.x,
+    y: waypoints[i]?.y ?? waypoints[0]!.y
+  }))
   const here = tForStep(step.value)
   traveled.value = here
-  pkt.value = pointAt(here)
+  pkt.value = { ...stopPoint(step.value) }
 }
 
 function go(next: number) {
@@ -122,16 +142,28 @@ function go(next: number) {
   const to = wrapping ? 1 : tForStep(next)
   if (reduced.value) {
     traveled.value = tForStep(next)
-    pkt.value = pointAt(traveled.value)
+    pkt.value = { ...stopPoint(next) }
+    pktIcon.value = stepIcons[next] ?? 'package'
     return
   }
+  const startP = stopPoint(fromI)
+  const endP = stopPoint(next)
+  const ifrom = pointAt(from)
+  const ito = pointAt(to)
+  const resFrom = { x: startP.x - ifrom.x, y: startP.y - ifrom.y }
+  const resTo = { x: endP.x - ito.x, y: endP.y - ito.y }
   const start = performance.now()
   const tick = (now: number) => {
-    const k = Math.min(1, (now - start) / 780)
+    const k = Math.min(1, (now - start) / 1600)
     const e = 1 - (1 - k) ** 3
     const tNorm = from + (to - from) * e
     traveled.value = wrapping && k >= 1 ? 0 : tNorm
-    pkt.value = pointAt(traveled.value)
+    const curve = pointAt(traveled.value)
+    pkt.value = {
+      x: curve.x + resFrom.x + (resTo.x - resFrom.x) * e,
+      y: curve.y + resFrom.y + (resTo.y - resFrom.y) * e
+    }
+    if (k >= 1) pktIcon.value = wrapping ? (stepIcons[0] ?? 'package') : (stepIcons[next] ?? 'package')
     if (k < 1) raf = requestAnimationFrame(tick)
   }
   cancelAnimationFrame(raf)
@@ -148,7 +180,7 @@ function play() {
   if (reduced.value) return
   timer = setInterval(() => {
     go((step.value + 1) % titles.value.length)
-  }, 2600)
+  }, 3600)
 }
 
 function stop() {
@@ -207,7 +239,7 @@ h2 {
   border-radius: 22px;
   padding: 40px 20px 40px;
   overflow: hidden;
-  min-height: 320px;
+  min-height: 360px;
   isolation: isolate;
 }
 
@@ -255,39 +287,57 @@ h2 {
   stroke-linecap: round;
 }
 
-.node {
-  fill: #121826;
-  stroke: #3a4558;
-  stroke-width: 2;
-}
-
-.node.done {
-  fill: var(--tapin-route);
-  stroke: var(--tapin-route);
-}
-
-.node.on {
-  fill: var(--tapin-primary);
-  stroke: #ffc4a8;
-}
-
 .pkt {
-  fill: var(--tapin-primary);
-  stroke: #ffc4a8;
-  stroke-width: 3;
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--tapin-primary);
+  border: 2px solid #ffc4a8;
+  color: #07090d;
+  box-shadow: 0 0 0 5px rgba(255, 196, 168, 0.16), 0 8px 18px rgba(0, 0, 0, 0.28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .pin {
   position: absolute;
   z-index: 2;
-  width: 18px;
-  height: 18px;
+  width: 34px;
+  height: 34px;
   margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
   transform: translate(-50%, -50%);
   cursor: pointer;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #c5d0dc;
+  background: #121826;
+  border: 2px solid #3a4558;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.pin.done .mark {
+  color: #07111c;
+  background: var(--tapin-route);
+  border-color: var(--tapin-route);
+}
+
+.pin.on .mark {
+  color: #07090d;
+  background: var(--tapin-primary);
+  border-color: #ffc4a8;
 }
 
 .title {

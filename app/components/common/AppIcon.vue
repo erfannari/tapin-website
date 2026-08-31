@@ -75,6 +75,17 @@
       <circle cx="18" cy="18" r="1.8" />
       <path d="m6.5 7.3 3.6 3.2M17.4 8.4l-3.2 2.2M7.4 16.5 10.2 14M16.7 16.6 13.8 14" />
     </g>
+    <g v-else-if="name === 'panel'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <rect x="3.5" y="4.5" width="17" height="12.5" rx="1.6" />
+      <path d="M8 21h8M12 17v4" stroke-linecap="round" />
+      <path d="M7 8.5h10M7 12h6" stroke-linecap="round" />
+    </g>
+    <g v-else-if="name === 'motor'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <circle cx="6.2" cy="17.2" r="2.4" />
+      <circle cx="17.8" cy="17.2" r="2.4" />
+      <path d="M8.4 17.2h5.2L16.6 11H20" stroke-linecap="round" />
+      <path d="M13.2 11.2 10 17.2M14.8 11.2l1.6-3.2H20" stroke-linecap="round" />
+    </g>
     <g v-else-if="name === 'external'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
       <path d="M10 6H6v12h12v-4M13 5h6v6M19 5l-8 8" />
     </g>
@@ -100,6 +111,8 @@ export type IconName =
   | 'search'
   | 'store'
   | 'nodes'
+  | 'panel'
+  | 'motor'
   | 'external'
 
 defineProps<{

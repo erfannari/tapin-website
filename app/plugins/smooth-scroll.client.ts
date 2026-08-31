@@ -13,7 +13,7 @@ export default defineNuxtPlugin(() => {
 
   const router = useRouter()
   router.afterEach((to, from) => {
-    if (to.path !== from.path) {
+    if (localeAgnosticPath(to.path) !== localeAgnosticPath(from.path)) {
       lenis.scrollTo(0, { immediate: true })
       return
     }

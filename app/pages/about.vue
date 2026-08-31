@@ -13,10 +13,10 @@
         <aside>
           <h2 class="t-h4">{{ t('form.direct') }}</h2>
           <p>{{ contact.company }}</p>
-          <p>{{ contact.phone }} — {{ text(contact.phoneHours) }}</p>
+          <p>{{ digits(contact.phone) }} — {{ text(contact.phoneHours) }}</p>
           <p>{{ contact.email }}</p>
           <p>{{ text(contact.address) }}</p>
-          <p>{{ t('pages.postal') }} {{ contact.postalCode }}</p>
+          <p>{{ t('pages.postal') }} {{ digits(contact.postalCode) }}</p>
         </aside>
       </div>
     </CommonAppSection>
@@ -27,7 +27,7 @@
 import { contact } from '~/data/contact'
 import { aboutStory } from '~/data/content'
 
-const { t, text } = useCopy()
+const { t, text, digits } = useCopy()
 
 useSiteSeo({
   title: t('pages.aboutTitle'),

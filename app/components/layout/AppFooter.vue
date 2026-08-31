@@ -41,7 +41,7 @@
         </div>
         <div>
           <h3>{{ t('footer.contact') }}</h3>
-          <p>{{ contact.phone }}</p>
+          <p>{{ digits(contact.phone) }}</p>
           <p class="t-caption muted-dark">{{ text(contact.phoneHours) }}</p>
           <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
           <p class="t-caption muted-dark">{{ text(contact.address) }}</p>
@@ -56,7 +56,7 @@
 import { contact } from '~/data/contact'
 import { docsUrl, panelUrl } from '~/data/navigation'
 
-const { t, text } = useCopy()
+const { t, text, digits } = useCopy()
 const localePath = useLocalePath()
 </script>
 

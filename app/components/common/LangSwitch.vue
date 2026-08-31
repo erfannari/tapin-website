@@ -1,13 +1,29 @@
 <template>
   <div class="switch" role="group" :aria-label="t('langFa') + ' / ' + t('langEn')">
-    <NuxtLink :to="switchLocalePath('fa')" class="opt" :class="{ on: locale === 'fa' }">{{ t('langFa') }}</NuxtLink>
-    <NuxtLink :to="switchLocalePath('en')" class="opt" :class="{ on: locale === 'en' }">{{ t('langEn') }}</NuxtLink>
+    <button
+      type="button"
+      class="opt"
+      :class="{ on: locale === 'fa' }"
+      :aria-pressed="locale === 'fa'"
+      @click="change('fa')"
+    >{{ t('langFa') }}</button>
+    <button
+      type="button"
+      class="opt"
+      :class="{ on: locale === 'en' }"
+      :aria-pressed="locale === 'en'"
+      @click="change('en')"
+    >{{ t('langEn') }}</button>
   </div>
 </template>
 
 <script setup lang="ts">
-const { t, locale } = useI18n()
-const switchLocalePath = useSwitchLocalePath()
+const { t, locale, setLocale } = useI18n()
+
+async function change(code: 'fa' | 'en') {
+  if (locale.value === code) return
+  await setLocale(code)
+}
 </script>
 
 <style scoped>
@@ -20,9 +36,12 @@ const switchLocalePath = useSwitchLocalePath()
 
 .opt {
   padding: 6px 10px;
+  border: 0;
+  background: transparent;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--tapin-muted-dark);
+  cursor: pointer;
   transition: background var(--tapin-fast) var(--tapin-ease), color var(--tapin-fast) var(--tapin-ease);
 }
 
